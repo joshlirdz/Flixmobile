@@ -12,21 +12,38 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        body {
-            background: #000000;
-            color: white;
-            -webkit-font-smoothing: antialiased;
+        /* Light theme variables */
+        [data-theme="light"] {
+            --bg: #f5f5f5;
+            --surface: #ffffff;
+            --text: #333333;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
         }
 
-        /* Netflix-style navigation */
+        /* Dark theme variables (default) */
+        [data-theme="dark"] {
+            --bg: #000000;
+            --surface: #141414;
+            --text: #ffffff;
+            --text-secondary: #e5e5e5;
+            --border: #2a2a2a;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
         .navbar {
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
-            padding: 1rem 1rem;
+            background: var(--surface);
+            padding: 1rem;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 100;
-            transition: background 0.3s;
+            border-bottom: 1px solid var(--border);
         }
 
         .nav-container {
@@ -42,31 +59,46 @@
             cursor: pointer;
         }
 
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
         .hamburger {
             display: flex;
             flex-direction: column;
             cursor: pointer;
-            padding: 5px;
         }
 
         .hamburger span {
             width: 24px;
             height: 2px;
-            background: white;
+            background: var(--text);
             margin: 2px 0;
         }
 
-        /* Mobile Menu */
         .mobile-menu {
             position: fixed;
             top: 0;
             left: -100%;
             width: 280px;
             height: 100vh;
-            background: #141414;
+            background: var(--surface);
             z-index: 1000;
             padding: 5rem 1.5rem;
             transition: left 0.3s ease;
+            border-right: 1px solid var(--border);
         }
 
         .mobile-menu.active {
@@ -75,20 +107,19 @@
 
         .mobile-menu a {
             display: block;
-            color: #e5e5e5;
+            color: var(--text);
             text-decoration: none;
             padding: 1rem 0;
-            font-size: 1.1rem;
-            border-bottom: 1px solid #2a2a2a;
+            border-bottom: 1px solid var(--border);
             cursor: pointer;
         }
 
         .mobile-menu .close {
             position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
+            top: 1rem;
+            right: 1rem;
             font-size: 2rem;
-            color: #e5e5e5;
+            color: var(--text-secondary);
             cursor: pointer;
         }
 
@@ -99,7 +130,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.5);
             z-index: 999;
         }
 
@@ -107,52 +138,55 @@
             display: block;
         }
 
-        /* Main Content */
         .main-content {
             margin-top: 60px;
             padding-bottom: 2rem;
         }
 
-        /* Hero Section */
         .hero {
-            height: 450px;
-            background: linear-gradient(to top, #000, transparent), url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500');
+            height: 400px;
+            background: linear-gradient(to top, var(--bg), transparent), url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500');
             background-size: cover;
             background-position: center;
-            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
             margin-bottom: 1rem;
-        }
-
-        .hero-content {
-            position: absolute;
-            bottom: 30px;
-            left: 20px;
-            right: 20px;
         }
 
         .hero h1 {
-            font-size: 2rem;
+            font-size: 2.5rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
 
-        .hero p {
-            color: #e5e5e5;
-            font-size: 1rem;
-            margin-bottom: 1rem;
+        .search-bar {
+            margin: 1rem;
+            display: flex;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            overflow: hidden;
         }
 
-        .hero-badge {
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text);
+        }
+
+        .search-bar button {
             background: #e50914;
-            padding: 0.2rem 0.8rem;
-            border-radius: 3px;
-            font-size: 0.8rem;
+            border: none;
+            color: white;
+            padding: 0.8rem 2rem;
             font-weight: 600;
-            display: inline-block;
-            margin-bottom: 0.5rem;
+            cursor: pointer;
         }
 
-        /* Netflix-style rows */
         .category-row {
             margin-bottom: 1.5rem;
         }
@@ -162,18 +196,15 @@
             font-weight: 600;
             margin-left: 1rem;
             margin-bottom: 0.5rem;
-            color: #fff;
+            color: var(--text);
         }
 
-        /* Horizontal scroll like Netflix */
         .movie-row {
             display: flex;
             overflow-x: auto;
-            overflow-y: hidden;
             gap: 0.5rem;
             padding: 0 1rem;
             scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
         }
 
         .movie-row::-webkit-scrollbar {
@@ -182,7 +213,7 @@
 
         .movie-card {
             flex: 0 0 auto;
-            width: 130px;
+            width: 120px;
             cursor: pointer;
             transition: transform 0.2s;
         }
@@ -192,21 +223,19 @@
         }
 
         .movie-poster {
-            width: 130px;
-            height: 195px;
-            background: #1a1a1a;
+            width: 120px;
+            height: 180px;
+            background: var(--surface);
             border-radius: 4px;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
         }
 
         .movie-poster img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
         }
 
         .play-overlay {
@@ -219,7 +248,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: white;
             opacity: 0;
             transition: opacity 0.2s;
@@ -232,13 +261,12 @@
         .movie-title {
             font-size: 0.8rem;
             margin-top: 0.3rem;
-            color: #e5e5e5;
+            color: var(--text-secondary);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        /* Video Player Modal - Updated for rotation */
         .modal {
             display: none;
             position: fixed;
@@ -258,38 +286,12 @@
         .video-container {
             flex: 1;
             background: black;
-            position: relative;
-            width: 100%;
         }
 
         .video-container iframe {
             width: 100%;
             height: 100%;
             border: none;
-        }
-
-        /* Fullscreen when rotated to landscape */
-        @media (orientation: landscape) {
-            .modal .video-container {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100vw;
-                height: 100vh;
-                z-index: 2000;
-            }
-            
-            .modal .video-info,
-            .modal .comments-section {
-                display: none;
-            }
-            
-            .close-player {
-                top: 20px;
-                right: 20px;
-                background: rgba(0,0,0,0.7);
-                z-index: 2001;
-            }
         }
 
         .close-player {
@@ -305,21 +307,19 @@
             font-size: 1.2rem;
             cursor: pointer;
             z-index: 1001;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(5px);
         }
 
         .video-info {
-            background: #141414;
+            background: var(--surface);
             padding: 1rem;
+            border-top: 1px solid var(--border);
         }
 
         .video-title {
             font-size: 1.1rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
+            color: var(--text);
         }
 
         .action-buttons {
@@ -330,25 +330,23 @@
 
         .action-btn {
             background: transparent;
-            border: 1px solid #333;
-            color: white;
+            border: 1px solid var(--border);
+            color: var(--text);
             padding: 0.5rem 1.5rem;
             border-radius: 30px;
             cursor: pointer;
-            font-size: 0.9rem;
         }
 
         .action-btn:hover {
             background: #e50914;
             border-color: #e50914;
+            color: white;
         }
 
         .comments-section {
-            background: #141414;
+            background: var(--surface);
             padding: 1rem;
-            border-top: 1px solid #222;
-            max-height: 200px;
-            overflow-y: auto;
+            border-top: 1px solid var(--border);
         }
 
         .comment-input {
@@ -360,10 +358,10 @@
         .comment-input input {
             flex: 1;
             padding: 0.8rem;
-            background: #1f1f1f;
-            border: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 30px;
-            color: white;
+            color: var(--text);
         }
 
         .comment-input button {
@@ -376,7 +374,8 @@
         }
 
         .comment {
-            background: #1f1f1f;
+            background: var(--surface);
+            border: 1px solid var(--border);
             padding: 0.8rem;
             border-radius: 8px;
             margin: 0.5rem 0;
@@ -386,45 +385,14 @@
             color: #e50914;
             font-weight: 600;
             margin-bottom: 0.3rem;
-            font-size: 0.9rem;
         }
 
-        .comment-text {
-            color: #e5e5e5;
-            font-size: 0.9rem;
-        }
-
-        /* Search Bar */
-        .search-bar {
-            margin: 1rem;
-            display: flex;
-            background: #1f1f1f;
-            border-radius: 30px;
-            overflow: hidden;
-        }
-
-        .search-bar input {
-            flex: 1;
-            padding: 0.8rem 1rem;
-            background: transparent;
-            border: none;
-            color: white;
-        }
-
-        .search-bar button {
-            background: #e50914;
-            border: none;
-            color: white;
-            padding: 0.8rem 2rem;
-            font-weight: 600;
-        }
-
-        /* Footer */
         .footer {
             text-align: center;
             padding: 1rem;
-            color: #666;
+            color: var(--text-secondary);
             font-size: 0.8rem;
+            border-top: 1px solid var(--border);
             margin-top: 2rem;
         }
 
@@ -435,7 +403,6 @@
             cursor: pointer;
         }
 
-        /* Pages */
         .page {
             display: none;
         }
@@ -443,22 +410,29 @@
         .page.active {
             display: block;
         }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
     </style>
 </head>
-<body>
-    <!-- Navigation -->
+<body data-theme="dark">
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo" onclick="showPage('home')">FLIX</div>
-            <div class="hamburger" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-right">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙 Dark</button>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobileMenu">
         <span class="close" onclick="toggleMenu()">&times;</span>
         <a onclick="showPage('home'); toggleMenu()">🏠 Home</a>
@@ -474,16 +448,10 @@
 
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-    <!-- Main Content -->
     <div class="main-content">
-        <!-- Home Page -->
         <div id="page-home" class="page active">
             <div class="hero">
-                <div class="hero-content">
-                    <span class="hero-badge">UNLIMITED</span>
-                    <h1>Watch Free Movies</h1>
-                    <p>Thousands of titles. No subscription.</p>
-                </div>
+                <h1>Watch Free Movies</h1>
             </div>
 
             <div class="search-bar">
@@ -494,46 +462,28 @@
             <div id="homeContainer"></div>
         </div>
 
-        <!-- Category Pages -->
-        <div id="page-action" class="page">
-            <div style="padding: 1rem;" id="actionContainer"></div>
-        </div>
-        <div id="page-comedy" class="page">
-            <div style="padding: 1rem;" id="comedyContainer"></div>
-        </div>
-        <div id="page-drama" class="page">
-            <div style="padding: 1rem;" id="dramaContainer"></div>
-        </div>
-        <div id="page-horror" class="page">
-            <div style="padding: 1rem;" id="horrorContainer"></div>
-        </div>
-        <div id="page-romance" class="page">
-            <div style="padding: 1rem;" id="romanceContainer"></div>
-        </div>
-        <div id="page-scifi" class="page">
-            <div style="padding: 1rem;" id="scifiContainer"></div>
-        </div>
+        <div id="page-action" class="page"><div style="padding:1rem;" id="actionContainer"></div></div>
+        <div id="page-comedy" class="page"><div style="padding:1rem;" id="comedyContainer"></div></div>
+        <div id="page-drama" class="page"><div style="padding:1rem;" id="dramaContainer"></div></div>
+        <div id="page-horror" class="page"><div style="padding:1rem;" id="horrorContainer"></div></div>
+        <div id="page-romance" class="page"><div style="padding:1rem;" id="romanceContainer"></div></div>
+        <div id="page-scifi" class="page"><div style="padding:1rem;" id="scifiContainer"></div></div>
 
-        <!-- About Page -->
         <div id="page-about" class="page">
             <div style="padding: 1.5rem;">
-                <h2 style="color: #e50914; margin-bottom: 1rem;">About FLIX</h2>
-                <p style="color: #999; line-height: 1.6;">FLIX is your free movie streaming app. Watch thousands of movies instantly on your phone.</p>
-                <p style="color: #999; line-height: 1.6; margin-top: 1rem;">No subscriptions. No hidden fees.</p>
+                <h2 style="color: #e50914;">About FLIX</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">Watch free movies instantly on your phone. No subscription needed.</p>
             </div>
         </div>
 
-        <!-- Privacy Page -->
         <div id="page-privacy" class="page">
             <div style="padding: 1.5rem;">
-                <h2 style="color: #e50914; margin-bottom: 1rem;">Privacy Policy</h2>
-                <p style="color: #999; line-height: 1.6;">We respect your privacy. All data is stored locally on your device.</p>
-                <p style="color: #999; line-height: 1.6; margin-top: 1rem;">We do not collect personal information.</p>
+                <h2 style="color: #e50914;">Privacy</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">All data stored locally on your device.</p>
             </div>
         </div>
     </div>
 
-    <!-- Video Player with Rotation Support -->
     <div class="modal" id="videoModal">
         <button class="close-player" onclick="closePlayer()">✕</button>
         <div class="video-container">
@@ -560,9 +510,26 @@
     </div>
 
     <script>
-        const API_KEY = 'AIzaSyCqHS92ldi17xvNnrY8F0hsyIuwKY5ZXuA';
-        const SITE_URL = 'https://yourflix.com';
+        // YOUR NEW API KEY - No restrictions
+        const API_KEY = 'AIzaSyDyLrdA6bSu7eMCJRPC1QtK4KokAAovIQs';
+        const SITE_URL = 'https://joshlirdz.github.io/Flixmobile/';
 
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            document.getElementById('themeToggle').textContent = newTheme === 'dark' ? '🌙 Dark' : '☀️ Light';
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? '🌙 Dark' : '☀️ Light';
+
+        // Data storage
         let likes = JSON.parse(localStorage.getItem('likes')) || {};
         let comments = JSON.parse(localStorage.getItem('comments')) || {};
         let currentVideo = null;
@@ -577,9 +544,10 @@
             { name: '🚀 SCI-FI', query: 'sci fi movies' }
         ];
 
-        // Load home page
         async function loadHomePage() {
             const container = document.getElementById('homeContainer');
+            container.innerHTML = '<div class="loading">Loading...</div>';
+            
             let html = '';
 
             for (let cat of categories) {
@@ -588,36 +556,33 @@
                     const res = await fetch(url);
                     const data = await res.json();
                     
+                    if (data.error) continue;
+                    
                     html += `<div class="category-row"><h2 class="category-title">${cat.name}</h2><div class="movie-row">`;
                     
                     data.items.forEach(item => {
-                        html += createMovieCard(item);
+                        const videoId = item.id.videoId;
+                        const title = item.snippet.title.replace(/'/g, "\\'");
+                        const thumb = item.snippet.thumbnails.medium.url;
+                        
+                        html += `
+                            <div class="movie-card" onclick="playVideo('${videoId}', '${title}')">
+                                <div class="movie-poster">
+                                    <img src="${thumb}" loading="lazy">
+                                    <div class="play-overlay">▶</div>
+                                </div>
+                                <div class="movie-title">${title.substring(0, 20)}</div>
+                            </div>
+                        `;
                     });
                     
                     html += `</div></div>`;
                 } catch(e) {}
             }
             
-            container.innerHTML = html;
+            container.innerHTML = html || '<div class="loading">No movies found</div>';
         }
 
-        function createMovieCard(item) {
-            const videoId = item.id.videoId;
-            const title = item.snippet.title.replace(/'/g, "\\'");
-            const thumb = item.snippet.thumbnails.medium.url;
-            
-            return `
-                <div class="movie-card" onclick="playVideo('${videoId}', '${title}')">
-                    <div class="movie-poster">
-                        <img src="${thumb}" loading="lazy" alt="${title}">
-                        <div class="play-overlay">▶</div>
-                    </div>
-                    <div class="movie-title">${title.substring(0, 30)}</div>
-                </div>
-            `;
-        }
-
-        // Load category page
         async function loadCategoryPage(category) {
             const container = document.getElementById(category + 'Container');
             const query = category + ' movies';
@@ -627,10 +592,22 @@
                 const res = await fetch(url);
                 const data = await res.json();
                 
-                let html = `<h2 style="color:#e50914; margin-bottom:1rem;">${category.toUpperCase()}</h2><div class="movie-row" style="flex-wrap: wrap; gap: 0.5rem;">`;
+                let html = `<h2 style="color:#e50914; margin-bottom:1rem;">${category.toUpperCase()}</h2><div class="movie-row" style="flex-wrap:wrap;">`;
                 
                 data.items.forEach(item => {
-                    html += createMovieCard(item);
+                    const videoId = item.id.videoId;
+                    const title = item.snippet.title.replace(/'/g, "\\'");
+                    const thumb = item.snippet.thumbnails.medium.url;
+                    
+                    html += `
+                        <div class="movie-card" onclick="playVideo('${videoId}', '${title}')">
+                            <div class="movie-poster">
+                                <img src="${thumb}" loading="lazy">
+                                <div class="play-overlay">▶</div>
+                            </div>
+                            <div class="movie-title">${title.substring(0, 20)}</div>
+                        </div>
+                    `;
                 });
                 
                 html += `</div>`;
@@ -638,34 +615,45 @@
             } catch(e) {}
         }
 
-        // Search
         async function searchMovies() {
             const query = document.getElementById('searchInput').value;
             if (!query) return;
             
             showPage('home');
             const container = document.getElementById('homeContainer');
+            container.innerHTML = '<div class="loading">Searching...</div>';
             
             try {
                 const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&maxResults=20&type=video&key=${API_KEY}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 
-                let html = `<div class="category-row"><h2 class="category-title">🔍 SEARCH RESULTS</h2><div class="movie-row">`;
+                let html = '<div class="category-row"><h2 class="category-title">🔍 RESULTS</h2><div class="movie-row">';
                 
                 data.items.forEach(item => {
-                    html += createMovieCard(item);
+                    const videoId = item.id.videoId;
+                    const title = item.snippet.title.replace(/'/g, "\\'");
+                    const thumb = item.snippet.thumbnails.medium.url;
+                    
+                    html += `
+                        <div class="movie-card" onclick="playVideo('${videoId}', '${title}')">
+                            <div class="movie-poster">
+                                <img src="${thumb}" loading="lazy">
+                                <div class="play-overlay">▶</div>
+                            </div>
+                            <div class="movie-title">${title.substring(0, 20)}</div>
+                        </div>
+                    `;
                 });
                 
-                html += `</div></div>`;
+                html += '</div></div>';
                 container.innerHTML = html;
             } catch(e) {}
         }
 
-        // Play video
         function playVideo(videoId, title) {
             currentVideo = videoId;
-            document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0&showinfo=0`;
+            document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&modestbranding=1&rel=0`;
             document.getElementById('currentVideoTitle').textContent = title;
             document.getElementById('likeCount').textContent = likes[videoId] || 0;
             renderComments(videoId);
@@ -677,7 +665,6 @@
             document.getElementById('videoModal').classList.remove('active');
         }
 
-        // UI functions
         function toggleMenu() {
             document.getElementById('mobileMenu').classList.toggle('active');
             document.getElementById('overlay').classList.toggle('active');
@@ -688,24 +675,12 @@
             document.getElementById('page-' + page).classList.add('active');
             
             if (page === 'home') {
-                if (document.getElementById('homeContainer').innerHTML === '') {
-                    loadHomePage();
-                }
+                loadHomePage();
             } else if (!['about', 'privacy'].includes(page)) {
                 loadCategoryPage(page);
             }
         }
 
-        function shareSite() {
-            if (navigator.share) {
-                navigator.share({ title: 'FLIX', text: 'Watch free movies', url: SITE_URL });
-            } else {
-                navigator.clipboard.writeText(SITE_URL);
-                alert('Link copied!');
-            }
-        }
-
-        // Likes & comments
         function toggleLike() {
             if (!currentVideo) return;
             likes[currentVideo] = (likes[currentVideo] || 0) + 1;
@@ -718,14 +693,14 @@
             const videoComments = comments[videoId] || [];
             
             if (videoComments.length === 0) {
-                list.innerHTML = '<p style="color:#666; text-align:center;">No comments yet</p>';
+                list.innerHTML = '<p style="color:var(--text-secondary);">No comments yet</p>';
                 return;
             }
             
             list.innerHTML = videoComments.map(c => `
                 <div class="comment">
                     <div class="comment-author">User</div>
-                    <div class="comment-text">${c.text}</div>
+                    <div>${c.text}</div>
                 </div>
             `).join('');
         }
@@ -741,6 +716,15 @@
             
             document.getElementById('commentText').value = '';
             renderComments(currentVideo);
+        }
+
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({ title: 'FLIX', url: SITE_URL });
+            } else {
+                navigator.clipboard.writeText(SITE_URL);
+                alert('Link copied!');
+            }
         }
 
         // Start
